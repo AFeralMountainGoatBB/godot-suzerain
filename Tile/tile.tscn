@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgjof8fuh3885"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_5xwdo"]
+
+[node name="Tile" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5, 1)
+shape = SubResource("SegmentShape2D_5xwdo")

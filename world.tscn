@@ -1,0 +1,239 @@
+[gd_scene load_steps=14 format=3 uid="uid://bggt8n3g8wm71"]
+
+[ext_resource type="Script" path="res://World.cs" id="1_6qj10"]
+[ext_resource type="Script" path="res://Camera2D.cs" id="3_53uni"]
+[ext_resource type="Script" path="res://GUI/TileInfoDisplay.cs" id="3_nkpll"]
+[ext_resource type="Script" path="res://GUI/Labels/PositionLabel.cs" id="5_02s6u"]
+[ext_resource type="Script" path="res://GUI/Labels/LandUsageLabel.cs" id="5_6e7lt"]
+[ext_resource type="TileSet" uid="uid://dwr2mf0i5d4wp" path="res://Tile/TileMap/world.tres" id="5_a75ec"]
+[ext_resource type="Script" path="res://SunlightModulate.cs" id="6_x1pkx"]
+[ext_resource type="Texture2D" uid="uid://fxvtcrbpjf1d" path="res://daynightcycle-gradient-texture.tres" id="7_hu75l"]
+[ext_resource type="Script" path="res://GUI/Layers/ArabilityLayer.cs" id="8_hfled"]
+[ext_resource type="Script" path="res://GUI/Layers/FeatureLayer.cs" id="8_skdts"]
+[ext_resource type="Script" path="res://GUI/Layers/InteractiveLayer.cs" id="9_htupm"]
+[ext_resource type="Script" path="res://DateTimeLabel.cs" id="9_pbgt3"]
+[ext_resource type="Script" path="res://BuildMenuList.cs" id="11_1413m"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_6qj10")
+
+[node name="WorldLayer" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="WorldLayer"]
+position = Vector2(7, 36)
+zoom = Vector2(0.75, 0.75)
+script = ExtResource("3_53uni")
+
+[node name="SunlightModulate" type="CanvasModulate" parent="WorldLayer"]
+color = Color(0.364706, 0.384314, 0.831373, 1)
+script = ExtResource("6_x1pkx")
+dayNightGradient = ExtResource("7_hu75l")
+
+[node name="FeatureLayer" type="TileMapLayer" parent="WorldLayer"]
+z_index = 10
+use_parent_material = true
+tile_set = ExtResource("5_a75ec")
+script = ExtResource("8_skdts")
+
+[node name="ArabilityLayer" type="TileMapLayer" parent="WorldLayer"]
+use_parent_material = true
+tile_set = ExtResource("5_a75ec")
+script = ExtResource("8_hfled")
+
+[node name="InteractiveLayer" type="TileMapLayer" parent="WorldLayer"]
+tile_set = ExtResource("5_a75ec")
+script = ExtResource("9_htupm")
+
+[node name="GUI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="TileInfoDisplay" type="Control" parent="GUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = 60.0
+offset_right = -57.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_nkpll")
+
+[node name="Container" type="BoxContainer" parent="GUI/TileInfoDisplay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 0
+
+[node name="TileContextMenu" type="TabContainer" parent="GUI/TileInfoDisplay/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+current_tab = 0
+
+[node name="Info" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu"]
+layout_mode = 2
+mouse_filter = 0
+metadata/_tab_index = 0
+
+[node name="Label" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Info"]
+layout_mode = 2
+text = "Info"
+
+[node name="PositionLabel" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Info"]
+layout_mode = 2
+text = "test"
+script = ExtResource("5_02s6u")
+
+[node name="LandUseLabel" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Info"]
+layout_mode = 2
+script = ExtResource("5_6e7lt")
+
+[node name="Buildings" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu"]
+visible = false
+layout_mode = 2
+mouse_filter = 0
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings"]
+layout_mode = 2
+text = "Buildings
+"
+
+[node name="PositionLabel" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings"]
+layout_mode = 2
+text = "test"
+script = ExtResource("5_02s6u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BuildButton" type="Button" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "buildButton
+"
+
+[node name="Building Name" type="RichTextLabel" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "TestName"
+fit_content = true
+
+[node name="BuildingDescription" type="RichTextLabel" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "TestDescription"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BuildMenuList" type="ItemList" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("11_1413m")
+
+[node name="Population" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu"]
+visible = false
+layout_mode = 2
+mouse_filter = 0
+metadata/_tab_index = 2
+
+[node name="Label" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Population"]
+layout_mode = 2
+text = "Population"
+
+[node name="PositionLabel" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Population"]
+layout_mode = 2
+text = "test"
+script = ExtResource("5_02s6u")
+
+[node name="CloseButton" type="Button" parent="GUI/TileInfoDisplay/Container"]
+layout_direction = 2
+layout_mode = 2
+size_flags_vertical = 0
+text = "X"
+
+[node name="TimeControl" type="Control" parent="GUI"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 1
+
+[node name="BoxContainer" type="HBoxContainer" parent="GUI/TimeControl"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 1147.0
+offset_bottom = 32.0
+
+[node name="DateTimeLabel" type="Label" parent="GUI/TimeControl/BoxContainer"]
+layout_mode = 2
+tooltip_text = "This is the current date"
+mouse_filter = 1
+text = "Time"
+script = ExtResource("9_pbgt3")
+
+[node name="HourButton" type="Button" parent="GUI/TimeControl/BoxContainer"]
+layout_mode = 2
+text = "One Hour
+"
+
+[node name="DayButton" type="Button" parent="GUI/TimeControl/BoxContainer"]
+layout_mode = 2
+text = "One Day"
+
+[node name="WeekButton" type="Button" parent="GUI/TimeControl/BoxContainer"]
+layout_mode = 2
+text = "One Week"
+
+[node name="MonthButton" type="Button" parent="GUI/TimeControl/BoxContainer"]
+layout_mode = 2
+text = "One Month"
+
+[node name="LayerControl" type="Control" parent="GUI"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="BoxContainer" type="HBoxContainer" parent="GUI/LayerControl"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 1147.0
+offset_bottom = 32.0
+
+[node name="ArabilityCheckBox" type="CheckBox" parent="GUI/LayerControl/BoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "Arability"
+
+[connection signal="TimeChange" from="." to="WorldLayer/SunlightModulate" method="_HandleTimeChange"]
+[connection signal="TimeChange" from="." to="GUI/TimeControl/BoxContainer/DateTimeLabel" method="_HandleTimeChange"]
+[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Info/PositionLabel" method="_HandleUpdateEvent"]
+[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Info/LandUseLabel" method="_HandleUpdateEvent"]
+[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/PositionLabel" method="_HandleUpdateEvent"]
+[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Population/PositionLabel" method="_HandleUpdateEvent"]
+[connection signal="visibility_changed" from="GUI/TileInfoDisplay/Container/TileContextMenu/Info/PositionLabel" to="GUI/TileInfoDisplay/Container/TileContextMenu/Info/PositionLabel" method="_on_visibility_changed"]
+[connection signal="visibility_changed" from="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/PositionLabel" to="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/PositionLabel" method="_on_visibility_changed"]
+[connection signal="visibility_changed" from="GUI/TileInfoDisplay/Container/TileContextMenu/Population/PositionLabel" to="GUI/TileInfoDisplay/Container/TileContextMenu/Population/PositionLabel" method="_on_visibility_changed"]
+[connection signal="pressed" from="GUI/TileInfoDisplay/Container/CloseButton" to="GUI/TileInfoDisplay" method="OnExitPressed"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/HourButton" to="." method="AdvanceOneHour"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/DayButton" to="." method="AdvanceOneDay"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/WeekButton" to="." method="AdvanceOneWeek"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/MonthButton" to="." method="AdvanceFourWeeks"]
