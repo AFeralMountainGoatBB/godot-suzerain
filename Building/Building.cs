@@ -7,12 +7,11 @@ using Godot;
 
 namespace HexMap.Building
 {
-
-    // public class 
+    // public class
     public class Building
     {
-        public int BuildingId {get; set;}
-        public string BuildingName {get; set;}
+        public int BuildingId { get; set; }
+        public string BuildingName { get; set; }
         public int Footprint { get; protected set; } // size is m/sq
         public int BuildEffort { get; protected set; } // build hours / days
         public int Maintenance { get; protected set; } // maintainence hours / days
