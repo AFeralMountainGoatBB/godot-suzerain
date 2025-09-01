@@ -1,6 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://bggt8n3g8wm71"]
+[gd_scene load_steps=19 format=3 uid="uid://bggt8n3g8wm71"]
 
 [ext_resource type="Script" path="res://World.cs" id="1_6qj10"]
+[ext_resource type="Script" path="res://GlobalHelpers/SignalBus.cs" id="2_cnsoa"]
+[ext_resource type="Script" path="res://WorldClock/WorldClock.cs" id="2_yhrpd"]
 [ext_resource type="Script" path="res://Camera2D.cs" id="3_53uni"]
 [ext_resource type="Script" path="res://GUI/TileInfoDisplay.cs" id="3_nkpll"]
 [ext_resource type="Script" path="res://GUI/Labels/PositionLabel.cs" id="5_02s6u"]
@@ -8,14 +10,23 @@
 [ext_resource type="TileSet" uid="uid://dwr2mf0i5d4wp" path="res://Tile/TileMap/world.tres" id="5_a75ec"]
 [ext_resource type="Script" path="res://SunlightModulate.cs" id="6_x1pkx"]
 [ext_resource type="Texture2D" uid="uid://fxvtcrbpjf1d" path="res://daynightcycle-gradient-texture.tres" id="7_hu75l"]
+[ext_resource type="TileSet" uid="uid://dfmqj2jtj4ss8" path="res://buildings.tres" id="7_ijkv3"]
 [ext_resource type="Script" path="res://GUI/Layers/ArabilityLayer.cs" id="8_hfled"]
 [ext_resource type="Script" path="res://GUI/Layers/FeatureLayer.cs" id="8_skdts"]
 [ext_resource type="Script" path="res://GUI/Layers/InteractiveLayer.cs" id="9_htupm"]
-[ext_resource type="Script" path="res://DateTimeLabel.cs" id="9_pbgt3"]
-[ext_resource type="Script" path="res://BuildMenuList.cs" id="11_1413m"]
+[ext_resource type="Script" path="res://GUI/Layers/ObjectsLayer.cs" id="11_8ym1v"]
+[ext_resource type="Script" path="res://GUI/MainGuiController.cs" id="11_i7me1"]
+[ext_resource type="Script" path="res://GUI/Labels/DateTimeLabel.cs" id="14_62ylq"]
+[ext_resource type="Script" path="res://GUI/BuildMenuList.cs" id="16_ggs1f"]
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_6qj10")
+
+[node name="SignalBus" type="Node" parent="."]
+script = ExtResource("2_cnsoa")
+
+[node name="WorldClock" type="Node" parent="."]
+script = ExtResource("2_yhrpd")
 
 [node name="WorldLayer" type="CanvasLayer" parent="."]
 follow_viewport_enabled = true
@@ -29,6 +40,10 @@ script = ExtResource("3_53uni")
 color = Color(0.364706, 0.384314, 0.831373, 1)
 script = ExtResource("6_x1pkx")
 dayNightGradient = ExtResource("7_hu75l")
+
+[node name="BuildingsLayer" type="TileMapLayer" parent="WorldLayer"]
+tile_set = ExtResource("7_ijkv3")
+script = ExtResource("11_8ym1v")
 
 [node name="FeatureLayer" type="TileMapLayer" parent="WorldLayer"]
 z_index = 10
@@ -47,8 +62,10 @@ script = ExtResource("9_htupm")
 
 [node name="GUI" type="CanvasLayer" parent="."]
 layer = 2
+script = ExtResource("11_i7me1")
 
 [node name="TileInfoDisplay" type="Control" parent="GUI"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,7 +117,7 @@ layout_mode = 2
 mouse_filter = 0
 metadata/_tab_index = 1
 
-[node name="Label" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings"]
+[node name="HeadingLabel" type="Label" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings"]
 layout_mode = 2
 text = "Buildings
 "
@@ -134,14 +151,14 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "TestDescription"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer"]
+[node name="BuildMenu" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BuildMenuList" type="ItemList" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer/VBoxContainer2"]
+[node name="BuildMenuList" type="ItemList" parent="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer/BuildMenu"]
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("11_1413m")
+script = ExtResource("16_ggs1f")
 
 [node name="Population" type="VBoxContainer" parent="GUI/TileInfoDisplay/Container/TileContextMenu"]
 visible = false
@@ -183,7 +200,7 @@ layout_mode = 2
 tooltip_text = "This is the current date"
 mouse_filter = 1
 text = "Time"
-script = ExtResource("9_pbgt3")
+script = ExtResource("14_62ylq")
 
 [node name="HourButton" type="Button" parent="GUI/TimeControl/BoxContainer"]
 layout_mode = 2
@@ -223,17 +240,18 @@ layout_mode = 2
 button_pressed = true
 text = "Arability"
 
-[connection signal="TimeChange" from="." to="WorldLayer/SunlightModulate" method="_HandleTimeChange"]
-[connection signal="TimeChange" from="." to="GUI/TimeControl/BoxContainer/DateTimeLabel" method="_HandleTimeChange"]
-[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Info/PositionLabel" method="_HandleUpdateEvent"]
-[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Info/LandUseLabel" method="_HandleUpdateEvent"]
-[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/PositionLabel" method="_HandleUpdateEvent"]
-[connection signal="SelectedTileChange" from="GUI/TileInfoDisplay" to="GUI/TileInfoDisplay/Container/TileContextMenu/Population/PositionLabel" method="_HandleUpdateEvent"]
+[connection signal="SelectedTileChange" from="SignalBus" to="GUI/TileInfoDisplay/Container/TileContextMenu/Info/PositionLabel" method="_HandleUpdateEvent"]
+[connection signal="SelectedTileChange" from="SignalBus" to="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/PositionLabel" method="_HandleUpdateEvent"]
+[connection signal="SelectedTileChange" from="SignalBus" to="GUI/TileInfoDisplay/Container/TileContextMenu/Population/PositionLabel" method="_HandleUpdateEvent"]
+[connection signal="TimeChange" from="SignalBus" to="WorldLayer/SunlightModulate" method="_HandleTimeChange"]
+[connection signal="TimeChange" from="SignalBus" to="GUI/TimeControl/BoxContainer/DateTimeLabel" method="_HandleTimeChange"]
+[connection signal="TimeChange" from="WorldClock" to="SignalBus" method="TimeChangedSignal"]
 [connection signal="visibility_changed" from="GUI/TileInfoDisplay/Container/TileContextMenu/Info/PositionLabel" to="GUI/TileInfoDisplay/Container/TileContextMenu/Info/PositionLabel" method="_on_visibility_changed"]
-[connection signal="visibility_changed" from="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/PositionLabel" to="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/PositionLabel" method="_on_visibility_changed"]
+[connection signal="pressed" from="GUI/TileInfoDisplay/Container/TileContextMenu/Buildings/HBoxContainer/VBoxContainer/BuildButton" to="SignalBus" method="BuildingRequestedSignal"]
 [connection signal="visibility_changed" from="GUI/TileInfoDisplay/Container/TileContextMenu/Population/PositionLabel" to="GUI/TileInfoDisplay/Container/TileContextMenu/Population/PositionLabel" method="_on_visibility_changed"]
 [connection signal="pressed" from="GUI/TileInfoDisplay/Container/CloseButton" to="GUI/TileInfoDisplay" method="OnExitPressed"]
-[connection signal="pressed" from="GUI/TimeControl/BoxContainer/HourButton" to="." method="AdvanceOneHour"]
-[connection signal="pressed" from="GUI/TimeControl/BoxContainer/DayButton" to="." method="AdvanceOneDay"]
-[connection signal="pressed" from="GUI/TimeControl/BoxContainer/WeekButton" to="." method="AdvanceOneWeek"]
-[connection signal="pressed" from="GUI/TimeControl/BoxContainer/MonthButton" to="." method="AdvanceFourWeeks"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/HourButton" to="WorldClock" method="AdvanceOneHour"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/DayButton" to="WorldClock" method="AdvanceOneDay"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/WeekButton" to="WorldClock" method="AdvanceOneWeek"]
+[connection signal="pressed" from="GUI/TimeControl/BoxContainer/MonthButton" to="WorldClock" method="AdvanceFourWeeks"]
+[connection signal="toggled" from="GUI/LayerControl/BoxContainer/ArabilityCheckBox" to="GUI" method="HandleArableLayerToggle"]

@@ -8,7 +8,7 @@ public partial class LandUsageLabel : Label
     public void SetLandUseage(TileDataObject tileData)
     {
         var workingString =
-            $"ForestCover: {tileData.landUsageData.forestArea}sqm, ConstructedArea:{tileData.landUsageData.constructedArea}sqm, Arability:{tileData.arability}%";
+            $"ForestCover: {tileData.landUsageData.ForestArea}sqm, ConstructedArea:{tileData.landUsageData.ConstructedArea}sqm, Arability:{tileData.arability}%";
         this.Text = workingString;
     }
 

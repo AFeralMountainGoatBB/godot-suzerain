@@ -37,13 +37,6 @@ public partial class Camera2D : Godot.Camera2D
             ZoomTarget = new Vector2((float)(ZoomTarget.X * 0.9), (float)(ZoomTarget.Y * 0.9));
         }
         Zoom = Zoom.Slerp(ZoomTarget, (float)(ZoomSpeed * delta));
-        // if (Zooming)
-        // {
-        //     Zoom = new Vector2(
-        //         (float)Mathf.Lerp(Zoom.X, Zoom.X * ZoomFactor, ZoomSpeed * delta),
-        //         (float)Mathf.Lerp(Zoom.Y, Zoom.Y * ZoomFactor, ZoomSpeed * delta)
-        //     );
-        // }
     }
 
     public void SimplePan(double delta)
